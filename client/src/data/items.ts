@@ -317,8 +317,8 @@ export const ITEMS: ItemData[] = [
   }),
   makeItem({
     id: "home",
-    name: "Median US Home",
-    description: "Median sales price of houses sold in the United States.",
+    name: "Median New US Home",
+    description: "Median sales price of new houses sold in the United States.",
     unit: "Home",
     emoji: "🏠",
     status: "sourced",

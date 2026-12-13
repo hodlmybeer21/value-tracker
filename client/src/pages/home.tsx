@@ -137,13 +137,13 @@ export default function Home() {
         {/* Header */}
         <header className="mt-16 mb-12 text-center space-y-4 md:mt-0">
           <div className="inline-block px-3 py-1 rounded-full bg-primary/10 border border-primary/20 text-primary text-sm font-mono tracking-wider mb-2">
-            PURCHASING POWER OVER TIME
+            <a href="/">← Salary calculator</a>
           </div>
           <h1 className="text-4xl md:text-6xl font-display font-bold tracking-tight bg-gradient-to-r from-foreground to-muted-foreground bg-clip-text text-transparent">
             The Real Cost of Living
           </h1>
           <p className="text-muted-foreground text-lg md:text-xl max-w-2xl mx-auto leading-relaxed">
-            See how the cost of everyday items has changed when measured in Dollars, Gold, and Bitcoin.
+            October 2026 archive · Dollars, gold, Bitcoin and the S&amp;P 500. Rent ends in 2024; other dates vary by item.
           </p>
         </header>
 
