@@ -1,3 +1,4 @@
+import Lifetime from "@/pages/lifetime";
 import { Switch, Route } from "wouter";
 import { queryClient } from "./lib/queryClient";
 import { QueryClientProvider } from "@tanstack/react-query";
@@ -11,7 +12,8 @@ import Generations from "@/pages/generations";
 function Router() {
   return (
     <Switch>
-      <Route path="/" component={Home} />
+      <Route path="/" component={new URLSearchParams(location.search).has("mode") ? Home : Lifetime} />
+      <Route path="/explore" component={Home} />
       <Route path="/advanced-insights" component={AdvancedInsights} />
       <Route path="/generations" component={Generations} />
       <Route component={NotFound} />

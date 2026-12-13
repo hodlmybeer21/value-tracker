@@ -114,6 +114,7 @@ function ItemCard({ c }: { c: ItemComparison }) {
 
 export default function Generations() {
   const { toast } = useToast();
+  const [direct,setDirect]=useState<string|null>(new URLSearchParams(window.location.search).get("kid")??"2015");
   const [birth, setBirth] = useState("1985");
   const [age, setAge] = useState("30");
   const [unit, setUnit] = useState<AssetId>("usd");
@@ -131,7 +132,7 @@ export default function Generations() {
     }
   }, []);
 
-  const kid = kidYearFrom(birth, age);
+  const kid = direct===null ? kidYearFrom(birth,age) : /^\d{4}$/.test(direct)&&+direct>=1970&&+direct<=2026 ? {ok:true as const,year:+direct} : {ok:false as const,message:"Choose a year from 1970 to 2026."};
   const kidYear = kid.ok ? kid.year : null;
   const comps = useMemo(() => (kidYear ? compareAll(kidYear) : []), [kidYear]);
   const chart = useMemo(() => (kidYear ? chartRows(kidYear, unit) : null), [kidYear, unit]);
@@ -175,33 +176,34 @@ export default function Generations() {
             What did the year your kid was born really cost?
           </h1>
           <p className="text-muted-foreground text-base md:text-lg max-w-2xl leading-relaxed">
-            Pick the year your kid arrived. We'll price a home, rent, groceries, gas and a beer in dollars, gold, Bitcoin and the S&amp;P 500, then and now.
+            Pick the year your kid arrived. We'll price a home, rent, groceries, gas and a beer in dollars, gold, Bitcoin and the S&amp;P 500, using the October 2026 archive. Rent ends in 2024; other dates vary by item.
           </p>
         </header>
 
         {/* Inputs */}
         <Card className="bg-card/40 backdrop-blur-md border-border mb-8">
-          <CardContent className="p-5 md:p-6 grid gap-5 md:grid-cols-[1fr_1fr_2fr] md:items-end">
+          <CardContent className="p-5 md:p-6 grid gap-5 md:grid-cols-2 md:items-end">
             <div className="space-y-2">
-              <Label htmlFor="birth">Your birth year</Label>
-              <Input id="birth" type="number" inputMode="numeric" min={1900} max={2026} value={birth} onChange={(e) => setBirth(e.target.value)} />
+              <Label htmlFor="kid">Child’s birth year</Label><Input id="kid" inputMode="numeric" value={direct??kidYear??""} onChange={e=>setDirect(e.target.value)}/>
+            </div><details className="space-y-2"><summary>Calculate from parent’s age instead</summary><div><Label htmlFor="birth">Your birth year</Label>
+              <Input id="birth" type="number" inputMode="numeric" min={1900} max={2026} value={birth} onChange={(e) => {setDirect(null);setBirth(e.target.value)}} />
             </div>
             <div className="space-y-2">
               <Label htmlFor="age">Your age when your kid was born</Label>
-              <Input id="age" type="number" inputMode="numeric" min={12} max={70} value={age} onChange={(e) => setAge(e.target.value)} />
-            </div>
+              <Input id="age" type="number" inputMode="numeric" min={12} max={70} value={age} onChange={(e) => {setDirect(null);setAge(e.target.value)}} />
+            </div></details>
             <div className="space-y-2">
               <Label className="flex items-center gap-1.5">
                 <Users className="w-3.5 h-3.5" /> Presets (kid's birth year)
               </Label>
               <div className="flex flex-wrap gap-2">
                 {PRESETS.map((p) => {
-                  const active = kidYear === p.kidYear && birth === String(p.parentBirth);
+                  const active = kidYear === p.kidYear;
                   return (
                     <button
                       key={p.label}
                       onClick={() => {
-                        setBirth(String(p.parentBirth));
+                        setDirect(String(p.kidYear));setBirth(String(p.parentBirth));
                         setAge(String(p.age));
                       }}
                       className={`px-3 py-1.5 rounded-full text-sm font-medium transition-all border ${
@@ -239,7 +241,7 @@ export default function Generations() {
                         {formatPctSigned(home.units.usd.change)}
                       </div>
                       <p className="text-lg md:text-2xl text-foreground/90 leading-snug pb-2">
-                        dollars for a median U.S. home: {fmtUnit("usd", home.units.usd.then)} in {yearLabel(home.then!.year)} →{" "}
+                        dollars for a new U.S. home (median): {fmtUnit("usd", home.units.usd.then)} in {yearLabel(home.then!.year)} →{" "}
                         {fmtUnit("usd", home.units.usd.now)} in {yearLabel(home.now!.year)}.
                       </p>
                     </div>

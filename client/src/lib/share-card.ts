@@ -42,7 +42,7 @@ export function drawShareCard(kidYear: number, comps: ItemComparison[]): HTMLCan
     const bw = ctx.measureText(big).width;
     ctx.font = font(500, 28);
     ctx.fillStyle = "#cbd5e1";
-    ctx.fillText(`dollars for a median U.S. home`, 80 + bw, 215);
+    ctx.fillText(`dollars for a new U.S. home (median)`, 80 + bw, 215);
     ctx.fillText(`${fmtUnit("usd", u.then)} (${yearLabel(home.then!.year)}) → ${fmtUnit("usd", u.now)} (${yearLabel(home.now!.year)})`, 80 + bw, 252);
   }
 
