@@ -29,3 +29,17 @@ test(
     assert.equal(data.CPIAUCNS["2025-10"], undefined);
   },
 );
+test(
+  "BLS bulk path works independently of FRED response time",
+  { skip: !process.env.LIVE },
+  async () => {
+    const api = await import("../../../api/prices");
+    assert.equal(typeof api.bulk, "function");
+    const { latest } = await import("../../../shared/life");
+    const bulk = await api.bulk();
+    const fred = await api.load();
+    const date = latest(fred);
+    for (const id of Object.keys(fred) as (keyof typeof fred)[])
+      assert.equal(bulk[id][date], fred[id][date]);
+  },
+);

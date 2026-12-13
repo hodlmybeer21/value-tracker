@@ -92,7 +92,7 @@ export default function Lifetime() {
         37,
       ),
     );
-    line("BLS via FRED   /   tracker.goodbotai.tech", 1000, 32, "#adf689");
+    line("BLS / FRED   /   tracker.goodbotai.tech", 1000, 32, "#adf689");
     const a = document.createElement("a");
     a.href = c.toDataURL("image/png");
     a.download = `value-${year}.png`;
@@ -258,7 +258,7 @@ export default function Lifetime() {
             </a>
           ))}
           <p>
-            Same calendar month, not annual averages. BLS via FRED:{" "}
+            Same calendar month, not annual averages. BLS / FRED:{" "}
             <a href={link("CPIAUCNS")}>CPI-U</a> and category indexes, regular
             unleaded price per gallon and seasonally adjusted hourly earnings of
             private production and nonsupervisory workers. Select a row for its
